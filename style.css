@@ -436,3 +436,32 @@ dialog .body,.more .body{background:#f0f5f7;color:#354b60}
   .skills .skill ul.list{margin-bottom:8px}.skills .skill ul.list li{font-size:8.5px;padding:1px 0}
   .skills .skill ul:not(.list){padding-top:7px}.skills .skill ul:not(.list) li{font-size:8px}
 }
+
+/* each section has its own background */
+.strip{background:linear-gradient(135deg,#7394ac,#4a667f);border:0}
+.strip .kit>div{background:#10182038;border-color:#f0f5f766}
+#projects{background:#b8d0de;color:#101820}
+#projects h2{color:#101820}
+#projects article{box-shadow:0 8px 22px #10182024}
+#skills.dark{background:#354b60;border:0}
+#skills h2{color:#fff}
+#process.dark{background:#f0f5f7;color:#101820;border:0}
+#process h2{color:#101820}#process small{color:#4d6e88}
+#process .grid.five>*{background:#fff;border-color:#d3e0e9;color:#101820}
+#process .grid.five h3{color:#101820}#process .grid.five p{color:#4a5670}
+#process .grid.five>* b,#process .grid.five>* span{color:#4d6e88}
+#contact{background:#101820;border:0}
+
+/* darker backdrop behind the card */
+#intro{background:radial-gradient(circle at 0 65%,#7394ac,#354b60 40%,#101820 85%)}
+.hint{color:#f0f5f7}
+
+/* darker section backgrounds, still a different shade each */
+.strip{background:linear-gradient(135deg,#354b60,#1f2f40)}
+#projects{background:#111b25;color:#f0f5f7}
+#projects h2{color:#f0f5f7}
+#skills.dark{background:#263a4f}
+#process.dark{background:#172430;color:#f0f5f7}
+#process h2{color:#f0f5f7}#process small{color:#b8d0de}
+#process .grid.five>*{background:#f0f5f7;border-color:#f0f5f7;color:#101820}
+#contact{background:#0a1016}
