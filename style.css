@@ -208,3 +208,5 @@ h1 span{color:var(--light)}
 #audit .shot[data-pic="audit-3"]{--r:1625/649}
 #audit .shot[data-pic="audit-4"]{--r:1634/239}
 #audit .shot[data-pic]:not([data-pic="audit-1"]){max-width:none}
+#projects .cover[data-pic="app-1"]{background-size:contain;background-position:center;background-color:#e1e4eb}
+#audit .shot[data-pic="app-1"]{--r:1210/864;background-size:contain}
