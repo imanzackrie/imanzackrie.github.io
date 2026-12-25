@@ -53,3 +53,38 @@ function slideTools() {
   }, { threshold: 0.3 });
   bars.forEach(bar => seen.observe(bar));
 }
+
+// Menu: tap to scroll to a section; the underline follows where you are.
+const topbar = document.createElement('div');
+topbar.className = 'topbar';
+topbar.append(document.querySelector('header nav').cloneNode(true));
+document.body.append(topbar);
+const menuLinks = [...document.querySelectorAll('header nav a, .topbar a')];
+const parts = ['home', 'projects', 'skills', 'process', 'contact'].map(id => document.getElementById(id));
+// the last sections can't reach the top of the screen, so remember what was tapped
+let picked = null;
+menuLinks.forEach(a => a.addEventListener('click', () => { picked = document.querySelector(a.hash); setTimeout(markMenu, 50); }));
+['wheel', 'touchstart', 'keydown'].forEach(t => addEventListener(t, () => { picked = null; }, { passive: true }));
+function markMenu() {
+  let now = parts[0];
+  parts.forEach(p => { if (p.getBoundingClientRect().top < innerHeight * 0.4) now = p; });
+  if (scrollY + innerHeight >= document.documentElement.scrollHeight - 4) now = picked || parts[parts.length - 1];
+  menuLinks.forEach(a => a.classList.toggle('on', a.hash === '#' + now.id));
+  topbar.classList.toggle('show', scrollY > 140);
+}
+menuLinks.filter(a => a.hash === '#home').forEach(a => a.addEventListener('click', e => { e.preventDefault(); scrollTo({ top: 0 }); }));
+addEventListener('scroll', markMenu, { passive: true });
+markMenu();
+
+// CONTACT in the menu: not ready yet, so say so.
+const soon = document.createElement('dialog');
+soon.className = 'soonbox';
+soon.innerHTML = '<p>This feature is coming soon.</p><button type="button">OK</button>';
+document.body.append(soon);
+soon.onclick = e => { if (e.target === soon || e.target.closest('button')) soon.close(); };
+document.addEventListener('click', e => {
+  if (!e.target.closest('nav a[href="#contact"]')) return;
+  e.preventDefault();
+  e.stopPropagation();
+  soon.showModal();
+}, true);
