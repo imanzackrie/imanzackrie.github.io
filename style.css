@@ -210,3 +210,66 @@ h1 span{color:var(--light)}
 #audit .shot[data-pic]:not([data-pic="audit-1"]){max-width:none}
 #projects .cover[data-pic="app-1"]{background-size:contain;background-position:center;background-color:#e1e4eb}
 #audit .shot[data-pic="app-1"]{--r:1210/864;background-size:contain}
+
+/* Logo: [~]$ whoami */
+.term.who{background:#000;line-height:1}
+.term.who b{font:700 13px ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;color:#2bd62b;white-space:nowrap;letter-spacing:0;font-style:normal;margin:8px 10px 9px}
+.term.who u{text-decoration:none;animation:blink 1.1s steps(1) infinite}
+.term.head.who{width:auto}
+.term.mark.who{width:auto}
+.term.mark.who b{font-size:3cqw;margin:2.5cqw 2.4cqw 3cqw}
+@media(prefers-reduced-motion:reduce){.term.who u{animation:none}}
+
+/* Logo: the word only */
+.term.who{background:none;border:0;border-radius:0;overflow:visible}
+.term.who b{font:800 26px Manrope,system-ui,sans-serif;letter-spacing:-.03em;color:#39d353;margin:0}
+.term.mark.who{top:4cqw;left:4cqw}
+.term.mark.who b{font-size:6.6cqw;color:#137a2b;margin:0}
+
+/* Logo wording in terminal lettering, no box */
+.term.who b{font:700 17px ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;letter-spacing:-.02em}
+.term.mark.who b{font-size:4.3cqw}
+
+/* Card opening: straighten and lift, grow to fill the screen, then hand over to the website */
+#intro{transition:background-color .9s,opacity .55s,visibility 0s}
+.scene{transition:transform .95s cubic-bezier(.65,0,.25,1)}
+.flip{transition:transform .35s ease-out}
+.open .flip{transform:scale(1.07)}
+#intro.zoom{background:#0d121f}
+#intro.zoom .scene{transform:scale(var(--fill,6))}
+#intro .face{transition:background-color .6s .2s,box-shadow .3s}
+#intro.zoom .face{background:#0d121f;box-shadow:none}
+.face>*{transition:opacity .35s .2s}
+#intro.zoom .face>*{opacity:0}
+.hint{transition:opacity .2s}
+#intro.open .hint{opacity:0}
+#intro.gone{opacity:0;visibility:hidden;transition:opacity .55s,visibility 0s .55s}
+@keyframes rise{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:none}}
+body.enter header,body.enter .copy>*,body.enter .hero figure{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+body.enter .copy>*:nth-child(2){animation-delay:.08s}
+body.enter .copy>*:nth-child(3){animation-delay:.16s}
+body.enter .copy>*:nth-child(4){animation-delay:.24s}
+body.enter .copy>*:nth-child(5){animation-delay:.32s}
+body.enter .hero figure{animation-delay:.2s}
+@media(prefers-reduced-motion:reduce){body.enter header,body.enter .copy>*,body.enter .hero figure,.term.who u{animation:none}}
+/* keep the card visible while it grows */
+.scene{transition:transform 1s cubic-bezier(.5,.05,.3,1)}
+.face>*{transition:opacity .3s .55s}
+#intro .face{transition:background-color .35s .65s,box-shadow .3s .4s}
+#intro{transition:background-color .5s .45s,opacity .55s,visibility 0s}
+/* no tilt: the card sits straight and only expands */
+.flip,.open .flip{transform:none;transition:none}
+.face>*{transition:opacity .3s .3s}
+#intro .face{transition:background-color .35s .4s,box-shadow .3s .15s}
+#intro{transition:background-color .5s .2s,opacity .55s,visibility 0s}
+/* the card stays tilted, at rest and while it expands */
+.flip,.open .flip{transform:rotate(-4deg);transition:none}
+
+/* Logo: pixel terminal font that types itself */
+@font-face{font-family:VT323;src:url("assets/fonts/vt323.woff2") format("woff2");font-display:block}
+.term.who b{font:400 25px VT323,ui-monospace,monospace;letter-spacing:0}
+.term.mark.who b{font-size:6.2cqw}
+.term.who .type{display:inline-block;overflow:hidden;white-space:pre;width:11ch;vertical-align:bottom;text-decoration:none}
+.term.mark.who .type,body.enter .term.head.who .type{animation:typing 7s infinite}
+@keyframes typing{0%,6%{width:0;animation-timing-function:steps(11)}30%,100%{width:11ch}}
+@media(prefers-reduced-motion:reduce){.term.who .type{animation:none!important}}
