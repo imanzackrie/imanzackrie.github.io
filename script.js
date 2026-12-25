@@ -88,3 +88,13 @@ document.addEventListener('click', e => {
   e.stopPropagation();
   soon.showModal();
 }, true);
+
+// Projects: show three first; the button opens and closes the rest.
+const extraProjects = [...document.querySelectorAll('#projects article[hidden]')];
+document.getElementById('more-projects').onclick = e => {
+  const open = extraProjects[0].hidden;
+  extraProjects.forEach(card => { card.hidden = !open; });
+  e.currentTarget.textContent = open ? 'See less' : 'Load more';
+  // after closing, keep the button in view
+  if (!open) e.currentTarget.scrollIntoView({ block: 'center', behavior: 'instant' });
+};
