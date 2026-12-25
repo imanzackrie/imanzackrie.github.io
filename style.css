@@ -218,7 +218,6 @@ h1 span{color:var(--light)}
 .term.head.who{width:auto}
 .term.mark.who{width:auto}
 .term.mark.who b{font-size:3cqw;margin:2.5cqw 2.4cqw 3cqw}
-@media(prefers-reduced-motion:reduce){.term.who u{animation:none}}
 
 /* Logo: the word only */
 .term.who{background:none;border:0;border-radius:0;overflow:visible}
@@ -251,7 +250,7 @@ body.enter .copy>*:nth-child(3){animation-delay:.16s}
 body.enter .copy>*:nth-child(4){animation-delay:.24s}
 body.enter .copy>*:nth-child(5){animation-delay:.32s}
 body.enter .hero figure{animation-delay:.2s}
-@media(prefers-reduced-motion:reduce){body.enter header,body.enter .copy>*,body.enter .hero figure,.term.who u{animation:none}}
+@media(prefers-reduced-motion:reduce){body.enter header,body.enter .copy>*,body.enter .hero figure{animation:none}}
 /* keep the card visible while it grows */
 .scene{transition:transform 1s cubic-bezier(.5,.05,.3,1)}
 .face>*{transition:opacity .3s .55s}
@@ -272,4 +271,3 @@ body.enter .hero figure{animation-delay:.2s}
 .term.who .type{display:inline-block;overflow:hidden;white-space:pre;width:11ch;vertical-align:bottom;text-decoration:none}
 .term.mark.who .type,body.enter .term.head.who .type{animation:typing 7s infinite}
 @keyframes typing{0%,6%{width:0;animation-timing-function:steps(11)}30%,100%{width:11ch}}
-@media(prefers-reduced-motion:reduce){.term.who .type{animation:none!important}}
