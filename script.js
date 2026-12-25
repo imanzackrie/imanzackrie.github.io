@@ -4,14 +4,18 @@ intro.onclick=()=>{
   if(intro.classList.contains('open'))return;
   intro.classList.add('open');
   const quick=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  setTimeout(()=>{intro.classList.add('gone');document.body.style.overflow='';},quick?0:700);
+  setTimeout(()=>{intro.classList.add('gone');document.body.style.overflow='';slideTools();},quick?0:700);
 };
 
 // Project pictures: save them as assets/projects/neighbr-1.png, gymfit-1.jpg and so on.
 document.querySelectorAll('[data-pic]').forEach(box => {
   box.textContent = 'Picture coming soon';
   const tryLoad = types => {
-    if (!types.length) return;
+    if (!types.length) {
+      // hide the empty 2nd and 3rd picture boxes
+      if (box.matches('.shot') && !box.dataset.pic.endsWith('-1')) box.hidden = true;
+      return;
+    }
     const url = `assets/projects/${box.dataset.pic}.${types[0]}`;
     const img = new Image();
     img.onload = () => { box.style.backgroundImage = `url("${url}")`; box.textContent = ''; };
@@ -32,3 +36,16 @@ document.querySelectorAll('dialog').forEach(box => {
   box.onclick = e => { if (e.target === box || e.target.closest('.close')) box.close(); };
   box.onclose = () => { document.body.style.overflow = ''; };
 });
+
+// Slide the tool bars in from the sides as they come into view.
+const bars = matchMedia('(prefers-reduced-motion: reduce)').matches ? [] : [...document.querySelectorAll('.strip .kit>div')];
+bars.forEach(bar => bar.classList.add('wait'));
+function slideTools() {
+  const seen = new IntersectionObserver(entries => {
+    entries.filter(e => e.isIntersecting).forEach((e, i) => {
+      setTimeout(() => e.target.classList.remove('wait'), 250 + i * 120);
+      seen.unobserve(e.target);
+    });
+  }, { threshold: 0.3 });
+  bars.forEach(bar => seen.observe(bar));
+}
