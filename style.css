@@ -522,10 +522,10 @@ header>.btn.fill:hover{background:linear-gradient(135deg,#d3e4ee,#8fadc4);box-sh
 /* core competencies gallery */
 #skills{overflow:hidden}
 #skills .wrap>small,#skills h2{display:block;text-align:center}
-.deck-pills{display:flex;justify-content:safe center;gap:10px;overflow-x:auto;scrollbar-width:none;padding:6px 2px 30px;position:relative}
-.deck-pills button{flex:none;border:1px solid #b8d0de80;border-radius:40px;background:none;color:#f0f5f7;padding:10px 20px;font:600 13px Manrope,system-ui,sans-serif;cursor:pointer;transition:background-color .2s,color .2s}
-.deck-pills button.on{background:#f0f5f7;border-color:#f0f5f7;color:#101820}
-#skills .skills.deck{display:grid;grid-template-columns:min(360px,74vw);justify-content:center;gap:0;margin:0;padding:8px 0}
+
+
+
+#skills .skills.deck{margin-top:28px!important;display:grid;grid-template-columns:min(360px,74vw);justify-content:center;gap:0;margin:0;padding:8px 0}
 #skills .deck .skill{--step:290px;grid-area:1/1;display:flex;flex-direction:column;padding:0 28px 26px;overflow:hidden;border-radius:18px;cursor:pointer;box-shadow:0 24px 50px #0008;transform:translateX(calc(var(--d) * var(--step))) scale(.86);z-index:2;filter:brightness(.62);transition:transform .5s cubic-bezier(.3,.7,.2,1),opacity .5s,filter .5s}
 #skills .deck .skill[data-pos="0"]{transform:none;z-index:3;filter:none;cursor:default}
 #skills .deck .skill[data-pos="2"]{transform:translateX(calc(var(--d) * var(--step) * .82)) scale(.73);z-index:1;filter:brightness(.42)}
@@ -537,7 +537,7 @@ header>.btn.fill:hover{background:linear-gradient(135deg,#d3e4ee,#8fadc4);box-sh
 .deck-nav button{width:48px;height:48px;border-radius:50%;border:1px solid #b8d0de99;background:none;color:#f0f5f7;font-size:19px;cursor:pointer;transition:background-color .2s,color .2s}
 .deck-nav button:hover{background:#f0f5f7;color:#101820}
 @media(max-width:600px){
-  .deck-pills{gap:6px;padding:2px 2px 14px}.deck-pills button{padding:7px 13px;font-size:11px}
+  
   #skills .deck .skill{--step:56vw;padding:0 16px 18px;border-radius:14px}
   #skills .deck .skill>svg{width:calc(100% + 32px);height:80px;margin:0 -16px 14px;padding:22px}
   #skills .deck .skill h3{font-size:15px}
@@ -549,4 +549,4 @@ header>.btn.fill:hover{background:linear-gradient(135deg,#d3e4ee,#8fadc4);box-sh
 
 /* the gallery slides even when "reduce motion" is on */
 #skills .deck .skill{transition:transform .65s cubic-bezier(.22,.8,.24,1),opacity .65s,filter .65s!important}
-.deck-pills button,.deck-nav button{transition:background-color .25s,color .25s!important}
+.deck-nav button{transition:background-color .25s,color .25s!important}

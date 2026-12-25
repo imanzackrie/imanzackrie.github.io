@@ -100,12 +100,9 @@ document.getElementById('more-projects').onclick = e => {
 };
 
 // Core competencies: cards in a row with the chosen one in front.
-// Tap a name, a side card or an arrow, or swipe.
+// Tap a side card or an arrow, or swipe.
 const deck = document.querySelector('#skills .skills');
 const slides = [...deck.children];
-const shortNames = ['Network', 'Security', 'Monitoring', 'Systems and Cloud', 'IT Support', 'App Development'];
-const pills = document.createElement('div');
-pills.className = 'deck-pills';
 const deckNav = document.createElement('div');
 deckNav.className = 'deck-nav';
 deckNav.innerHTML = '<button type="button" aria-label="Previous">&larr;</button><button type="button" aria-label="Next">&rarr;</button>';
@@ -120,20 +117,11 @@ function showSlide(n) {
     s.style.setProperty('--d', d);
     s.dataset.pos = Math.abs(d);
   });
-  [...pills.children].forEach((b, i) => b.classList.toggle('on', i === current));
-  const chosen = pills.children[current];
-  pills.scrollTo({ left: chosen.offsetLeft - (pills.clientWidth - chosen.offsetWidth) / 2, behavior: 'smooth' });
 }
 slides.forEach((s, i) => {
-  const b = document.createElement('button');
-  b.type = 'button';
-  b.textContent = shortNames[i];
-  b.onclick = () => showSlide(i);
-  pills.append(b);
   s.addEventListener('click', () => showSlide(i));
 });
 deck.classList.add('deck');
-deck.before(pills);
 deck.after(deckNav);
 prevBtn.onclick = () => showSlide(current - 1);
 nextBtn.onclick = () => showSlide(current + 1);
