@@ -98,3 +98,49 @@ document.getElementById('more-projects').onclick = e => {
   // after closing, keep the button in view
   if (!open) e.currentTarget.scrollIntoView({ block: 'center', behavior: 'instant' });
 };
+
+// Core competencies: cards in a row with the chosen one in front.
+// Tap a name, a side card or an arrow, or swipe.
+const deck = document.querySelector('#skills .skills');
+const slides = [...deck.children];
+const shortNames = ['Network', 'Security', 'Monitoring', 'Systems and Cloud', 'IT Support', 'App Development'];
+const pills = document.createElement('div');
+pills.className = 'deck-pills';
+const deckNav = document.createElement('div');
+deckNav.className = 'deck-nav';
+deckNav.innerHTML = '<button type="button" aria-label="Previous">&larr;</button><button type="button" aria-label="Next">&rarr;</button>';
+const [prevBtn, nextBtn] = deckNav.children;
+let current = 0;
+function showSlide(n) {
+  const total = slides.length;
+  current = (n + total) % total;
+  slides.forEach((s, i) => {
+    // how many places this card is from the front one (-3 to 2)
+    const d = ((i - current + total + 3) % total) - 3;
+    s.style.setProperty('--d', d);
+    s.dataset.pos = Math.abs(d);
+  });
+  [...pills.children].forEach((b, i) => b.classList.toggle('on', i === current));
+  const chosen = pills.children[current];
+  pills.scrollTo({ left: chosen.offsetLeft - (pills.clientWidth - chosen.offsetWidth) / 2, behavior: 'smooth' });
+}
+slides.forEach((s, i) => {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.textContent = shortNames[i];
+  b.onclick = () => showSlide(i);
+  pills.append(b);
+  s.addEventListener('click', () => showSlide(i));
+});
+deck.classList.add('deck');
+deck.before(pills);
+deck.after(deckNav);
+prevBtn.onclick = () => showSlide(current - 1);
+nextBtn.onclick = () => showSlide(current + 1);
+let touchX = null;
+deck.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; }, { passive: true });
+deck.addEventListener('touchend', e => {
+  const moved = e.changedTouches[0].clientX - touchX;
+  if (Math.abs(moved) > 50) showSlide(current + (moved < 0 ? 1 : -1));
+});
+showSlide(0);
