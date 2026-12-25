@@ -550,3 +550,10 @@ header>.btn.fill:hover{background:linear-gradient(135deg,#d3e4ee,#8fadc4);box-sh
 /* the gallery slides even when "reduce motion" is on */
 #skills .deck .skill{transition:transform .65s cubic-bezier(.22,.8,.24,1),opacity .65s,filter .65s!important}
 .deck-nav button{transition:background-color .25s,color .25s!important}
+
+/* opening: one smooth grow and cross-fade */
+#intro.zoom{background:radial-gradient(circle at 0 65%,#7394ac,#354b60 40%,#101820 85%)}
+#intro.zoom .scene{transform:scale(1.35)!important;transition:transform .9s cubic-bezier(.22,.7,.25,1)!important}
+#intro.zoom .face{background:#f0f5f7;box-shadow:0 22px 45px #0004;transition:none!important}
+#intro.zoom .face>*{opacity:1;transition:none!important}
+#intro.gone{opacity:0;visibility:hidden;transition:opacity .75s ease,visibility 0s .75s!important}

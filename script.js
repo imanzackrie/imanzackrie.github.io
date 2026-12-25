@@ -2,13 +2,9 @@ const intro=document.getElementById('intro');
 document.body.style.overflow='hidden';
 intro.onclick=()=>{
   if(intro.classList.contains('open'))return;
-  intro.classList.add('open');
-  const quick=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const scene=intro.querySelector('.scene');
-  // how much the card must grow to cover the whole screen
-  intro.style.setProperty('--fill',Math.max(innerWidth/scene.offsetWidth,innerHeight/scene.offsetHeight)*1.3);
-  if(!quick)intro.classList.add('zoom');
-  setTimeout(()=>{intro.classList.add('gone');document.body.classList.add('enter');document.body.style.overflow='';slideTools();},quick?0:950);
+  intro.classList.add('open','zoom');
+  // the card grows while the whole card screen fades into the website
+  setTimeout(()=>{intro.classList.add('gone');document.body.classList.add('enter');document.body.style.overflow='';slideTools();},120);
 };
 
 // Project pictures: save them as assets/projects/neighbr-1.png, gymfit-1.jpg and so on.
