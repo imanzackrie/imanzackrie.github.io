@@ -1,6 +1,6 @@
 # Qayyum Iman: Cybersecurity & Network portfolio
 
-Live site (after the first deploy): https://imanzackrie.github.io
+Live site: https://imanzackriegithubio.vercel.app
 
 ## Edit
 Open this folder in VS Code. Preview by opening `index.html` in a browser,
